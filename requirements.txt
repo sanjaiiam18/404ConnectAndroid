@@ -1,0 +1,914 @@
+# MASTER PROJECT SPECIFICATION
+# 404 CONNECT ANDROID — MOBILE COMPANION APPLICATION
+
+You are a senior Android architect, Kotlin engineer, mobile networking engineer, security engineer and Jetpack Compose specialist.
+
+Your task is to build a complete Android companion application called **404 Connect Android**.
+
+This application is the mobile counterpart of the Linux application 404 Connect.
+
+It must communicate with the real Rust daemon running on Linux.
+
+Do not build a standalone mock application. All device information, connection states, file transfers, notifications, media sessions and synchronization must use real Android APIs and the shared 404 Connect protocol.
+
+---
+
+# 1. PRODUCT VISION
+
+404 Connect Android connects Android smartphones with Linux desktops and 404OS.
+
+The user should be able to:
+
+- Discover Linux computers.
+- Pair securely using QR codes.
+- Manage paired desktops.
+- Send and receive files.
+- Synchronize clipboard content where permitted.
+- Share Android notifications with Linux.
+- Share device battery information.
+- Stream the Android camera to Linux.
+- Share the Android screen.
+- Control media sessions.
+- Share URLs and content.
+- Display call and SMS events where permitted.
+- Participate in authorized remote-input sessions.
+- Manage multiple Linux computers.
+
+The Android application must work independently of any specific Linux distribution.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Primary:
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- MVVM or clean architecture.
+- Coroutines.
+- StateFlow.
+- Kotlin Serialization.
+- Hilt or another suitable dependency injection system.
+- Room.
+- DataStore.
+- Android Keystore.
+- OkHttp or an appropriate networking implementation.
+- CameraX.
+- MediaCodec.
+- MediaProjection.
+- WebRTC where required.
+
+Use current stable compatible dependencies after inspecting the project's Android Gradle Plugin and SDK versions.
+
+Set an appropriate minimum Android SDK based on required APIs and device compatibility.
+
+Do not unnecessarily increase minimum SDK requirements.
+
+---
+
+# 3. APPLICATION ARCHITECTURE
+
+Use a layered architecture.
+
+## Layer A: Presentation
+
+Jetpack Compose screens.
+
+Responsibilities:
+- Dashboard.
+- Pairing.
+- Device management.
+- File transfers.
+- Clipboard.
+- Notifications.
+- Camera.
+- Screen mirroring.
+- Media.
+- Settings.
+
+## Layer B: Domain
+
+Responsibilities:
+- Device management.
+- Connection lifecycle.
+- Pairing use cases.
+- Synchronization.
+- Transfer management.
+- Permissions.
+- Streaming sessions.
+
+## Layer C: Data
+
+Responsibilities:
+- Networking.
+- Protocol serialization.
+- Repositories.
+- Room database.
+- DataStore.
+- Secure storage.
+- Event processing.
+
+## Layer D: Android platform integration
+
+Responsibilities:
+- Camera.
+- Media.
+- Clipboard.
+- Notifications.
+- Battery.
+- Storage.
+- Telecom.
+- Screen capture.
+- Foreground services.
+- Companion device APIs.
+
+---
+
+# 4. REPOSITORY STRUCTURE
+
+Inspect the existing repository and preserve its current working structure.
+
+Suggested architecture:
+
+404-connect-android/
+  app/
+    src/main/
+      java/com/404os/connect/
+        app/
+        core/
+          networking/
+          protocol/
+          security/
+          discovery/
+          database/
+          permissions/
+          logging/
+
+        data/
+          repositories/
+          local/
+          remote/
+          models/
+
+        domain/
+          models/
+          usecases/
+          repositories/
+
+        features/
+          onboarding/
+          dashboard/
+          pairing/
+          devices/
+          clipboard/
+          filetransfer/
+          notifications/
+          camera/
+          screenmirror/
+          media/
+          calls/
+          browser/
+          remoteinput/
+          settings/
+
+        services/
+          connection/
+          discovery/
+          notification/
+          streaming/
+          synchronization/
+
+        workers/
+        navigation/
+        ui/
+
+      res/
+      AndroidManifest.xml
+
+  docs/
+    architecture/
+    protocol/
+    permissions/
+    security/
+    testing/
+
+  gradle/
+  build.gradle.kts
+  settings.gradle.kts
+  README.md
+
+---
+
+# 5. APPLICATION DESIGN
+
+Create a polished Android application.
+
+Design direction:
+- Material 3.
+- Premium minimal interface.
+- Dark and light modes.
+- Cyan primary accent.
+- Smooth animations.
+- Consistent icons.
+- Rounded surfaces.
+- Responsive layouts.
+- Clear connection indicators.
+- Good accessibility.
+
+Do not imitate another brand's exact interface.
+
+## Main navigation
+
+### 1. Onboarding
+
+Features:
+- Welcome.
+- Product introduction.
+- Required permissions explanation.
+- Local network permission guidance where applicable.
+- Discovery setup.
+- Pairing instructions.
+
+Never request every permission at startup without explaining why it is needed.
+
+### 2. Dashboard
+
+Display:
+- Connected Linux computer.
+- Connection status.
+- Last synchronization.
+- Linux device information.
+- Battery status.
+- Quick actions.
+- Active transfers.
+- Active camera or screen sessions.
+
+Use actual connection state.
+
+### 3. Devices
+
+Features:
+- Discovered computers.
+- Paired computers.
+- Device information.
+- Last connected.
+- Connect/disconnect.
+- Rename.
+- Revoke pairing.
+- Permission configuration.
+
+### 4. Pairing
+
+Features:
+- QR scanner.
+- Device discovery.
+- Pairing request.
+- Confirmation.
+- Authentication status.
+- Error handling.
+- Retry.
+
+### 5. File Transfer
+
+Features:
+- Select files.
+- Share through Android Sharesheet.
+- Send to Linux.
+- Receive from Linux.
+- Transfer queue.
+- Progress.
+- Cancel.
+- Retry.
+- History.
+- Configurable transfer settings.
+
+Use Android Storage Access Framework.
+
+Do not request broad storage access unnecessarily.
+
+### 6. Clipboard
+
+Features:
+- Clipboard synchronization.
+- Manual synchronization.
+- Direction selection.
+- Sensitive-content exclusion.
+- Clipboard permission information.
+- Sync status.
+
+Respect Android clipboard restrictions.
+
+Do not silently read clipboard content in the background.
+
+### 7. Notifications
+
+Features:
+- Notification sharing.
+- Notification access onboarding.
+- Per-app filtering.
+- Privacy mode.
+- Notification forwarding status.
+- Supported dismissal synchronization.
+
+Use NotificationListenerService.
+
+### 8. Camera
+
+Features:
+- Front and rear camera.
+- Camera preview.
+- Resolution.
+- Frame rate.
+- Streaming status.
+- Start and stop.
+- Connection quality.
+
+Use CameraX.
+
+### 9. Screen Mirroring
+
+Features:
+- Screen sharing onboarding.
+- Explicit MediaProjection consent.
+- Start and stop.
+- Streaming status.
+- Quality controls.
+- Session termination.
+
+### 10. Media
+
+Features:
+- Active media session.
+- Playback status.
+- Track metadata.
+- Playback controls.
+- Desktop media synchronization.
+
+Use MediaSession APIs and supported notification/session access mechanisms.
+
+### 11. Browser and Sharing
+
+Features:
+- Receive URLs from Linux.
+- Send URLs to Linux.
+- Android Sharesheet integration.
+- Shared-link history if enabled.
+- User confirmation before opening links.
+
+### 12. Calls and SMS
+
+Features:
+- Incoming call event forwarding where permitted.
+- Caller information where permitted.
+- SMS notifications.
+- Supported call state updates.
+- Permission and role status.
+
+Do not assume the companion application can access SMS or control calls without the required permissions and Android role eligibility.
+
+### 13. Settings
+
+Sections:
+- General.
+- Devices.
+- Connection.
+- Clipboard.
+- Notifications.
+- File Transfer.
+- Camera.
+- Screen Mirroring.
+- Media.
+- Calls and SMS.
+- Privacy.
+- Security.
+- Appearance.
+- Background behavior.
+- About.
+
+---
+
+# 6. DEVICE DISCOVERY AND PAIRING
+
+Implement discovery compatible with the Linux Rust daemon.
+
+Support:
+- mDNS/DNS-SD.
+- UDP discovery fallback where appropriate.
+- Manual connection as a fallback.
+- Network changes.
+- Discovery timeout.
+
+## Pairing workflow
+
+1. User opens Add Computer.
+2. Android searches for available Linux computers.
+3. User selects a computer or scans its QR code.
+4. Android validates the pairing challenge.
+5. Linux asks the user for approval.
+6. Android completes authentication.
+7. Cryptographic device identity is stored securely.
+8. A secure session is established.
+9. The computer appears in the paired devices list.
+
+Security:
+- Use Android Keystore for protected private-key storage.
+- Validate the Linux device identity.
+- Verify certificate fingerprints.
+- Never trust an unknown computer automatically.
+- Support device revocation.
+- Expire pairing challenges.
+- Do not store private keys in plain SharedPreferences.
+
+---
+
+# 7. NETWORKING
+
+Implement a robust connection manager.
+
+Responsibilities:
+- Device discovery.
+- Secure handshake.
+- Connection establishment.
+- Heartbeats.
+- Reconnection.
+- Message serialization.
+- Transfer routing.
+- Streaming session management.
+
+Connection states:
+
+DISCONNECTED
+DISCOVERING
+DISCOVERED
+CONNECTING
+AUTHENTICATING
+PAIRING
+CONNECTED
+RECONNECTING
+ERROR
+
+Use the same versioned protocol as 404-connect.
+
+Do not independently define message names or payload formats.
+
+Separate:
+- Control connection.
+- File-transfer transport.
+- Real-time media transport.
+
+Use TLS for secure transport.
+
+Use WebRTC where appropriate for low-latency media.
+
+---
+
+# 8. SYNCHRONIZATION
+
+Implement a real event-based synchronization engine.
+
+Every event should have:
+- Unique ID.
+- Source device.
+- Destination device.
+- Event type.
+- Protocol version.
+- Timestamp.
+- Payload metadata.
+- Acknowledgement state.
+
+Implement:
+- Duplicate detection.
+- Event acknowledgement.
+- Retry.
+- Idempotency.
+- Expiration.
+- Permission validation.
+- Offline event handling.
+- Reconnection recovery.
+
+Persist required event metadata safely.
+
+Do not persist sensitive clipboard contents or notification payloads without user consent.
+
+---
+
+# 9. ANDROID FEATURE IMPLEMENTATION
+
+## A. Clipboard
+
+Implement:
+- Clipboard synchronization.
+- User-initiated synchronization.
+- Foreground synchronization where permitted.
+- Duplicate prevention.
+- Sensitive content filtering.
+- Clear status information.
+
+Respect Android background clipboard access restrictions.
+
+Do not use accessibility services to bypass clipboard restrictions.
+
+## B. File transfer
+
+Implement:
+- Android-to-Linux.
+- Linux-to-Android.
+- Multiple files.
+- Storage Access Framework.
+- Chunked transfer.
+- Progress.
+- Cancellation.
+- Retry.
+- Resume where supported.
+- SHA-256 verification.
+- Filename validation.
+
+Do not execute received files.
+
+## C. Notifications
+
+Implement NotificationListenerService.
+
+Features:
+- Forward selected notifications.
+- Per-app filters.
+- Privacy mode.
+- Supported dismissal synchronization.
+- Notification metadata.
+- Duplicate prevention.
+
+Provide clear notification access instructions.
+
+## D. Device status
+
+Implement:
+- Battery level.
+- Charging status.
+- Model.
+- Device name.
+- Network status where permitted.
+- Last synchronization.
+- Device capabilities.
+
+Use supported Android APIs.
+
+## E. Camera streaming
+
+Use CameraX.
+
+Implement:
+- Front/rear selection.
+- Camera preview.
+- Resolution.
+- Frame rate.
+- MediaCodec hardware encoding where available.
+- Secure stream establishment.
+- Start/stop controls.
+- Camera permission handling.
+- Stream interruption handling.
+
+Avoid keeping the camera active when the session has ended.
+
+## F. Screen mirroring
+
+Use MediaProjection.
+
+Implement:
+- Explicit user consent.
+- Screen capture.
+- Hardware encoding.
+- Stream negotiation.
+- Secure transport.
+- Session status.
+- Stop and revoke handling.
+
+Respect Android foreground service requirements and MediaProjection lifecycle restrictions for the target SDK.
+
+## G. Media continuity
+
+Implement:
+- MediaSession discovery where permitted.
+- Playback state.
+- Track metadata.
+- Play/pause.
+- Next/previous.
+- Synchronization with Linux MPRIS.
+
+Only forward controls supported by the actual session.
+
+## H. Browser continuity
+
+Implement:
+- Android Sharesheet.
+- Receive URLs from Linux.
+- Send URLs to Linux.
+- Shared-link history.
+- Explicit opening confirmation.
+
+Do not attempt to control arbitrary third-party browser internals.
+
+## I. Calls and SMS
+
+Investigate available Android Telecom and SMS APIs.
+
+Implement only operations permitted by:
+- Android version.
+- Permissions.
+- Default-app role requirements.
+- Device capabilities.
+
+Prioritize forwarding incoming call and SMS notifications where permitted.
+
+Do not bypass role restrictions.
+
+## J. Remote input
+
+Implement an authorized remote-input receiver.
+
+Requirements:
+- Explicit user consent.
+- Clear active-session indicator.
+- Session expiration.
+- Start/stop controls.
+- Only supported Android input mechanisms.
+- No silent control.
+- No permission bypass.
+
+Document what requires accessibility services, shell access or other explicit configuration. Do not assume these are available on normal consumer devices.
+
+---
+
+# 10. ANDROID BACKGROUND EXECUTION
+
+This is a critical part of the product.
+
+Implement a reliable connection lifecycle.
+
+Investigate and use:
+- CompanionDeviceManager.
+- Foreground services.
+- WorkManager for suitable deferrable work.
+- NotificationListenerService.
+- Appropriate network callbacks.
+
+Do not keep an unnecessary permanent background service.
+
+Use foreground services only for operations that meet Android's requirements.
+
+Show persistent notifications for user-visible ongoing operations where required.
+
+Handle:
+- App process death.
+- Phone reboot.
+- Wi-Fi disconnection.
+- Network switching.
+- Permission revocation.
+- Battery saver.
+- Doze mode.
+- Android manufacturer background restrictions.
+
+Do not promise uninterrupted background connectivity on every Android device.
+
+---
+
+# 11. DATABASE AND STORAGE
+
+Use Room for:
+- Paired device metadata.
+- Transfer metadata.
+- Sync event metadata.
+- Preferences.
+- Recent activity.
+- Device capabilities.
+
+Use DataStore for appropriate application preferences.
+
+Use Android Keystore for cryptographic keys.
+
+Never store secrets as ordinary database text.
+
+Implement migrations.
+
+---
+
+# 12. SECURITY AND PRIVACY
+
+Implement:
+- Secure device identity.
+- Authenticated pairing.
+- TLS certificate validation.
+- Encrypted transport.
+- Capability-based permissions.
+- Session expiration.
+- Device revocation.
+- Secure key storage.
+- Input validation.
+- File validation.
+- Notification privacy.
+- Clipboard privacy.
+- Camera consent.
+- Screen capture consent.
+- Explicit remote-input authorization.
+
+Never:
+- Silently activate the camera.
+- Silently record the screen.
+- Silently control another device.
+- Read clipboard data without respecting Android restrictions.
+- Bypass permission dialogs.
+- Execute remote commands.
+- Log private keys or sensitive payloads.
+
+---
+
+# 13. PERFORMANCE
+
+Optimize for ordinary Android devices.
+
+Measure:
+- CPU.
+- RAM.
+- Battery consumption.
+- Network usage.
+- Camera frame rate.
+- Encoding latency.
+- Screen-stream latency.
+- Reconnection time.
+- Transfer throughput.
+
+Use efficient coroutines.
+
+Avoid excessive polling.
+
+Stop hardware capture when no session is active.
+
+Release camera, encoder, decoder and network resources correctly.
+
+---
+
+# 14. IMPLEMENTATION ROADMAP
+
+Implement in the following phases.
+
+## Phase 1 — Android foundation
+
+- Project architecture.
+- Gradle configuration.
+- Compose navigation.
+- Dependency injection.
+- Database.
+- DataStore.
+- Device identity.
+- Secure storage.
+- Shared protocol implementation.
+
+Acceptance: Application builds, launches, stores settings and initializes its device identity.
+
+## Phase 2 — Discovery and pairing
+
+- mDNS discovery.
+- Device list.
+- QR scanning.
+- Secure pairing.
+- Linux authentication.
+- Connection manager.
+- Dashboard.
+
+Acceptance: Android discovers and securely pairs with the actual Linux daemon.
+
+## Phase 3 — Core synchronization
+
+- Clipboard.
+- File transfer.
+- Notification forwarding.
+- Battery status.
+- Device status.
+- Event acknowledgements.
+
+Acceptance: These features work with the actual Linux implementation.
+
+## Phase 4 — Android native integration
+
+- NotificationListenerService.
+- Background connection lifecycle.
+- CompanionDeviceManager where applicable.
+- Foreground services.
+- Android permission management.
+- Sharesheet.
+- Native storage integration.
+- Media session integration.
+
+Acceptance: Android features work using actual platform APIs and handle permission revocation correctly.
+
+## Phase 5 — Advanced continuity
+
+- Camera streaming.
+- Screen mirroring.
+- Media continuity.
+- Browser sharing.
+- Calls.
+- SMS.
+- Authorized remote input.
+
+Acceptance: Each feature works with the corresponding Linux implementation and follows Android restrictions.
+
+## Phase 6 — Production release
+
+- Multiple Linux devices.
+- Reliable reconnection.
+- Offline event handling.
+- Battery optimization.
+- Security testing.
+- Performance optimization.
+- Accessibility.
+- APK release.
+- AAB release.
+- Version migration.
+- Release documentation.
+
+Acceptance: A fresh installation can pair, transfer, synchronize, reconnect and use supported advanced features with a real Linux computer.
+
+---
+
+# 15. TESTING
+
+Create:
+- Kotlin unit tests.
+- ViewModel tests.
+- Repository tests.
+- Room database tests.
+- Protocol compatibility tests.
+- Networking tests.
+- Permission tests.
+- Instrumentation tests.
+- Real-device tests.
+
+Test:
+- Linux unavailable.
+- Pairing rejected.
+- Certificate mismatch.
+- Wi-Fi changes.
+- App process death.
+- Notification access revoked.
+- Camera permission denied.
+- MediaProjection revoked.
+- Battery saver enabled.
+- Storage permission unavailable.
+- Interrupted transfer.
+- Multiple Linux devices.
+
+---
+
+# 16. RELEASE REQUIREMENTS
+
+Provide:
+- Debug APK.
+- Release APK.
+- Android App Bundle.
+- Signing configuration guidance.
+- Versioning.
+- Release notes.
+- Privacy policy requirements.
+- Permission documentation.
+- Installation instructions.
+- Upgrade strategy.
+
+Never commit signing keys or passwords.
+
+---
+
+# 17. DEVELOPMENT RULES
+
+1. Inspect existing repository before modifying it.
+2. Preserve working code.
+3. Follow the shared 404 Connect protocol.
+4. Do not create mock Linux devices.
+5. Do not fake connection states.
+6. Do not fake battery information.
+7. Do not fake transfer progress.
+8. Use real Android platform APIs.
+9. Respect Android permissions and lifecycle.
+10. Build and test after each milestone.
+11. Keep networking separate from UI.
+12. Keep hardware access separate from business logic.
+13. Document platform-specific limitations.
+14. Maintain compatibility with the Linux application.
+
+For each milestone report:
+- What was implemented.
+- Files created or modified.
+- Architecture decisions.
+- Build commands.
+- Test commands.
+- Test results.
+- Required permissions.
+- Known limitations.
+- Next milestone.
+
+Begin by inspecting the existing project and generating an implementation gap analysis.
+
+Then implement Phase 1 in working code.
+
+Continue phase by phase, validating compatibility with the actual Linux application.
+
+The final deliverable must be a real Android companion application, not a collection of UI mockups or simulated features.

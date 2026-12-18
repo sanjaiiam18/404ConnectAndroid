@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Connect404" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#06090F</item>
+        <item name="android:navigationBarColor">#0C121C</item>
+        <item name="android:windowBackground">#06090F</item>
+    </style>
+</resources>
